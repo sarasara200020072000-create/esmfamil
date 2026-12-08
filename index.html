@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اسم و فامیل</title>
+<meta name="claude:search" content="بازی فارسی اسم و فامیل با حرف تصادفی، دوازده ستون از جمله گل و اعضای بدن، زمان‌سنج، مثال جواب و امتیازدهی. نسخه‌ی آزمایشی روی یک گوشی.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fdfdf8;--ink:#1c2c5b;--line:#a9c1e8;--accent:#c22f4e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a30;--ink:#eef1fa;--line:#3b4e7d;--accent:#e8607b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a30;--ink:#eef1fa;--line:#3b4e7d;--accent:#e8607b;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif}
+main{max-width:430px;margin:auto;padding:20px;text-align:center}
+.letter{font-size:5rem;font-weight:900;color:var(--accent);line-height:1.4}
+label{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--line);padding:8px 0}
+label span{width:64px;text-align:right;font-weight:700}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:0;min-width:0}
+input{flex:1}
+select{border:1px solid var(--line);border-radius:8px}
+button{font:inherit;font-weight:700;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--accent);color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1>اسم و فامیل</h1>
+<div class="letter" id="letter">؟</div>
+<div id="info">دکمه‌ی شروع رو بزن. ۹۰ ثانیه وقت داری.</div>
+<div id="sheet"></div>
+<button id="go">شروع دور</button>
+<h2 id="total"></h2>
+</main>
+<script>
+const $=id=>document.getElementById(id),fa=n=>n.toLocaleString('fa-IR');
+const CATS=['اسم','فامیل','شهر','کشور','غذا','میوه','حیوان','اشیا','رنگ','شغل','گل','اعضای بدن'];
+const BANK=`ا آرش,احمدی,اصفهان,ایران,آبگوشت,انار,اسب,اتو,آبی,آشپز,اقاقیا,انگشت
+ب بهار,باقری,بوشهر,برزیل,باقالی‌پلو,به,ببر,بشقاب,بنفش,بنا,بنفشه,بازو
+پ پریا,پناهی,پاوه,پاکستان,پیتزا,پرتقال,پلنگ,پنکه,پسته‌ای,پرستار,پامچال,پا
+ت ترانه,تهرانی,تبریز,ترکیه,ته‌چین,توت,تمساح,تلفن,توسی,تعمیرکار,تاج‌خروس,ترقوه
+ج جواد,جعفری,جیرفت,جامائیکا,جوجه‌کباب,-,جغد,جارو,جگری,جراح,-,جمجمه
+چ چنگیز,چراغی,چابهار,چین,چلوکباب,-,چیتا,چکش,-,چوپان,-,چشم
+ح حامد,حسینی,حمیدیه,-,حلیم,-,حلزون,حوله,حنایی,حسابدار,حسن‌یوسف,حنجره
+خ خاطره,خسروی,خرم‌آباد,-,خورش,خرما,خرس,خط‌کش,خاکستری,خیاط,خرزهره,-
+د دریا,دهقان,دزفول,دانمارک,دلمه,-,دلفین,دفتر,دودی,دندان‌پزشک,داوودی,دست
+ر رضا,رحیمی,رشت,روسیه,رشته‌پلو,-,روباه,رادیو,روناسی,راننده,رز,ران
+ز زهرا,زارعی,زنجان,زیمبابوه,زرشک‌پلو,زردآلو,زرافه,زنگ,زرد,زرگر,زنبق,زانو
+س سارا,سلیمی,ساری,سوئیس,سوپ,سیب,سنجاب,ساعت,سبز,سرآشپز,سوسن,سر
+ش شیما,شریفی,شیراز,شیلی,شیرین‌پلو,شلیل,شیر,شانه,شیری,شهردار,شقایق,شکم
+ع علی,عباسی,عسلویه,عراق,عدسی,عناب,عقاب,عینک,عنابی,عکاس,-,عضله
+غ غزل,غفاری,-,غنا,-,غوره,غاز,غربال,-,غواص,-,غضروف
+ف فرهاد,فراهانی,فومن,فرانسه,فسنجان,فندق,فیل,فرش,فیروزه‌ای,فروشنده,-,فک
+ق قاسم,قاسمی,قزوین,قطر,قیمه,-,قو,قاشق,قرمز,قاضی,قاصدک,قلب
+ک کیان,کریمی,کرمان,کانادا,کوکو,کیوی,کبوتر,کتاب,کرم,کشاورز,کوکب,کبد
+گ گلناز,گودرزی,گرگان,گرجستان,گوشت‌کوبیده,گیلاس,گرگ,گلدان,گلبهی,گلفروش,گلایل,گردن
+ل لیلا,لطفی,لاهیجان,لبنان,لازانیا,لیمو,لک‌لک,لیوان,لاجوردی,لوله‌کش,لاله,لب
+م مریم,محمدی,مشهد,مصر,ماکارونی,موز,مار,مداد,مشکی,معلم,مریم,مغز
+ن نیما,نوری,نیشابور,نروژ,نیمرو,نارنگی,نهنگ,نردبان,نارنجی,نانوا,نرگس,ناخن
+و وحید,وکیلی,ورامین,ونزوئلا,-,-,وال,وان,-,وکیل,-,ورید
+ه هانیه,هاشمی,همدان,هند,همبرگر,هلو,هزارپا,هاون,هلویی,هنرپیشه,همیشه‌بهار,-
+ی یاسمن,یوسفی,یزد,یمن,یتیمچه,-,یوزپلنگ,یخچال,یشمی,-,یاس,-`.split('\n').reduce((o,r)=>(o[r[0]]=r.slice(2).split(','),o),{});
+let pool=[],state='idle',tick,total=0;
+CATS.forEach(c=>{const l=document.createElement('label');l.innerHTML='<span>'+c+'</span><input disabled autocomplete="off"><select hidden><option value="0">۰</option><option value="5">۵</option><option value="10">۱۰</option></select>';$('sheet').append(l)});
+const inputs=[...document.querySelectorAll('input')],picks=[...document.querySelectorAll('select')];
+function start(){
+if(!pool.length)pool=[...'ابپتجچحخدرزسشعغفقکگلمنوهی'];
+$('letter').textContent=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+inputs.forEach((i,n)=>{i.value='';i.placeholder='';i.disabled=false;i.parentNode.style.display=BANK[$('letter').textContent][n]==='-'?'none':'flex'});picks.forEach(p=>p.hidden=true);
+state='play';$('go').textContent='استپ!';
+const end=Date.now()+90000;
+const show=()=>{const l=Math.max(0,Math.ceil((end-Date.now())/1000));$('info').textContent='زمان: '+fa(l);if(!l)stop()};
+show();tick=setInterval(show,500);
+}
+function stop(){
+clearInterval(tick);state='score';
+inputs.forEach((i,n)=>{i.disabled=true;i.placeholder='مثلاً: '+BANK[$('letter').textContent][n];picks[n].hidden=false;picks[n].value=i.value.trim()?'10':'0'});
+$('info').textContent='جواب‌ها رو با هم مقایسه کنید: تکراری ۵، غیرتکراری ۱۰، غلط یا خالی ۰';
+$('go').textContent='ثبت امتیاز';
+}
+function save(){
+const r=picks.reduce((s,p)=>s+Number(p.value),0);total+=r;state='idle';
+picks.forEach(p=>p.disabled=false);
+$('total').textContent='این دور: '+fa(r)+' | مجموع: '+fa(total);
+$('go').textContent='دور بعدی';
+}
+$('go').onclick=()=>state==='play'?stop():state==='score'?save():start();
+</script>
+</body>
+</html>
